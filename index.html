@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Reliable HR Solutions – Employee Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0f172a; --muted:#64748b; --bg:#eef1f9; --surface:#ffffff; --border:#e3e7f2;
+    --indigo:#4338ca; --indigo-2:#7c6cf5; --sky:#0ea5e9; --teal:#0d9488; --teal-2:#22c1a4;
+    --amber:#d97706; --amber-2:#f2a924; --magenta:#a21caf; --magenta-2:#d946ef; --navy:#0b1230;
+    --gold2:#4338ca; --gold3:#4338ca; --white:#0f172a;
+    --shadow:0 10px 30px -8px rgba(30,41,59,.13), 0 2px 8px rgba(30,41,59,.06);
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Inter',-apple-system,'Segoe UI',Arial,sans-serif;min-height:100vh;overflow-x:hidden;color:var(--ink);
+    background:
+      radial-gradient(1100px 480px at 8% -10%, #e9ecff 0%, transparent 55%),
+      radial-gradient(900px 420px at 100% 0%, #e2f6f5 0%, transparent 50%),
+      var(--bg);
+  }
+  body::before,body::after{content:none;}
+  h1,h2,h3,h4{font-family:'Sora',sans-serif;}
+  .page{position:relative;z-index:1;}
+  .wrap{max-width:900px;margin:0 auto;padding:36px 22px 60px;}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:translateY(0);}}
+
+  /* ===== NAV ===== */
+  .rhs-nav{position:sticky;top:0;z-index:200;padding:0 20px;color:#fff;overflow:hidden;
+    background:linear-gradient(120deg,var(--navy) 0%,var(--indigo) 58%,var(--sky) 130%);
+    border-bottom:1px solid rgba(255,255,255,.12);
+  }
+  .rhs-nav::before{content:"";position:absolute;inset:0;
+    background:radial-gradient(420px 200px at 88% 0%, rgba(255,255,255,.14), transparent 60%);
+    pointer-events:none;
+  }
+  .rhs-nav-inner{position:relative;max-width:900px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:66px;gap:14px;flex-wrap:wrap;}
+  .rhs-logo{display:flex;align-items:center;gap:11px;text-decoration:none;flex-shrink:0;}
+  .rhs-logomark{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--amber-2),var(--magenta-2));display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:#fff;flex-shrink:0;box-shadow:0 4px 14px rgba(0,0,0,.2);font-family:'Sora',sans-serif;}
+  .rhs-logotype{display:flex;flex-direction:column;line-height:1;}
+  .rhs-logotype-main{font-family:'Sora',sans-serif;font-size:16px;font-weight:700;color:#fff;letter-spacing:0.1px;white-space:nowrap;}
+  .rhs-logotype-sub{font-size:8.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#cdd6f0;margin-top:2px;}
+
+  .brand-badge{position:relative;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(6px);padding:8px 16px 8px 8px;border-radius:999px;white-space:nowrap;}
+  .brand-badge .monogram{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--amber-2),var(--magenta-2));color:#fff;font-family:'Sora',sans-serif;font-weight:700;font-size:12.5px;flex:none;}
+  .brand-badge .btext{line-height:1.2;}
+  .brand-badge .btext b{display:block;font-size:12.5px;font-weight:700;letter-spacing:.02em;color:#fff;}
+  .brand-badge .btext span{display:block;font-size:10px;color:#cdd6f0;letter-spacing:.03em;text-transform:uppercase;}
+
+  .hub-tabs{position:relative;display:flex;gap:2px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:50px;padding:4px;backdrop-filter:blur(6px);}
+  .hub-tab{position:relative;z-index:2;border:none;background:transparent;color:#e4e9fb;font-family:'Inter',sans-serif;font-size:12.5px;font-weight:700;letter-spacing:0.2px;padding:9px 16px;border-radius:50px;cursor:pointer;transition:color .25s ease;white-space:nowrap;}
+  .hub-tab.active{color:var(--indigo);}
+  .tab-indicator{position:absolute;top:4px;left:4px;height:calc(100% - 8px);border-radius:50px;background:linear-gradient(135deg,#fff,#eef1ff);box-shadow:0 4px 14px rgba(0,0,0,.18);transition:transform .35s cubic-bezier(.4,0,.2,1),width .35s cubic-bezier(.4,0,.2,1);z-index:1;}
+
+  /* ===== TAB PANELS ===== */
+  .tab-panel{display:none;}
+  .tab-panel.active{display:block;animation:panelIn .45s cubic-bezier(.3,0,.15,1) both;}
+  @keyframes panelIn{from{opacity:0;transform:translateY(16px) scale(.99);}to{opacity:1;transform:translateY(0) scale(1);}}
+
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .65s cubic-bezier(.2,.6,.2,1),transform .65s cubic-bezier(.2,.6,.2,1);}
+  .reveal.in-view{opacity:1;transform:translateY(0);}
+
+  /* ===== HERO ===== */
+  .hero{text-align:center;padding:48px 40px 42px;border-radius:24px;margin-bottom:22px;position:relative;overflow:hidden;
+    background:linear-gradient(135deg,var(--navy) 0%, var(--indigo) 55%, var(--sky) 130%);
+    box-shadow:var(--shadow);
+  }
+  .hero::before{content:'';position:absolute;top:-60px;left:50%;transform:translateX(-50%);width:340px;height:140px;background:radial-gradient(ellipse,rgba(255,255,255,.18) 0%,transparent 70%);pointer-events:none;}
+  .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:50px;padding:6px 18px;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#fff;margin-bottom:20px;}
+  .hero h1{font-size:clamp(30px,5.6vw,48px);font-weight:800;color:#fff;line-height:1.12;margin-bottom:8px;letter-spacing:-.01em;}
+  .hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--amber-2),var(--magenta-2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+  .hero-sub{font-size:14px;color:#cfd8f5;font-weight:400;letter-spacing:0.3px;}
+  .divider{width:60px;height:2px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);margin:20px auto;}
+  .hero-msg{font-size:15px;color:rgba(255,255,255,.86);line-height:1.85;max-width:560px;margin:0 auto;}
+  .hero-msg strong{color:#fff;font-weight:700;}
+  .btn-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:28px;}
+  .btn{display:inline-flex;align-items:center;gap:9px;text-decoration:none;padding:13px 26px;border-radius:12px;font-size:13.5px;font-weight:700;letter-spacing:0.2px;transition:all .25s ease;cursor:pointer;border:none;}
+  .btn-primary{background:linear-gradient(135deg,var(--amber),var(--amber-2));color:#fff;box-shadow:0 8px 22px rgba(217,119,6,.35);}
+  .btn-primary:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(217,119,6,.45);}
+  .btn-outline{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35);}
+  .btn-outline:hover{background:rgba(255,255,255,.2);transform:translateY(-3px);}
+
+  .powered-strip{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);border-radius:50px;padding:5px 14px 5px 8px;margin-bottom:18px;}
+  .powered-avatar{width:22px;height:22px;border-radius:6px;background:linear-gradient(135deg,var(--amber-2),var(--magenta-2));display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-size:10px;font-weight:800;color:#fff;}
+  .powered-text{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#cdd6f0;}
+  .powered-text strong{color:#fff;}
+
+  /* ===== CARDS ===== */
+  .card{border-radius:20px;border:1px solid var(--border);background:var(--surface);box-shadow:var(--shadow);padding:30px 32px;margin-bottom:20px;position:relative;overflow:hidden;}
+  .card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--indigo),var(--sky));}
+  #tab-insurance .card::before{background:linear-gradient(90deg,var(--amber),var(--amber-2));}
+  #tab-spine .card::before{background:linear-gradient(90deg,var(--sky),var(--teal-2));}
+  #tab-support .card::before{background:linear-gradient(90deg,var(--teal),var(--amber-2));}
+  .card-header{display:flex;align-items:center;gap:14px;margin-bottom:22px;}
+  .icon-box{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,rgba(67,56,202,.12),rgba(14,165,233,.12));border:1px solid rgba(67,56,202,.2);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+  .card-title{font-size:20px;font-weight:700;color:var(--ink);}
+
+  /* steps */
+  .steps{counter-reset:step;list-style:none;}
+  .steps li{counter-increment:step;display:flex;align-items:flex-start;gap:14px;padding:13px 0;border-bottom:1px solid var(--border);font-size:14px;color:#44506a;line-height:1.65;}
+  .steps li:last-child{border-bottom:none;}
+  .steps li::before{content:counter(step,decimal-leading-zero);min-width:34px;height:34px;background:rgba(67,56,202,.1);border:1px solid rgba(67,56,202,.28);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--indigo);flex-shrink:0;margin-top:1px;}
+  .steps li strong{color:var(--indigo);font-weight:700;}
+  .steps li .highlight{background:rgba(217,119,6,.1);border:1px solid rgba(217,119,6,.3);border-radius:6px;padding:2px 10px;color:#a35a05;font-weight:700;font-size:13px;display:inline-block;margin:2px 0;}
+
+  .spine-steps{display:flex;flex-direction:column;gap:0;}
+  .spine-step{display:flex;gap:20px;align-items:flex-start;padding:18px 0;border-bottom:1px solid var(--border);}
+  .spine-step:last-child{border-bottom:none;}
+  .step-num{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,rgba(14,165,233,.18),rgba(14,165,233,.04));border:1px solid rgba(14,165,233,.35);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:var(--sky);flex-shrink:0;margin-top:2px;}
+  .step-content h4{font-size:15px;font-weight:700;color:var(--ink);margin-bottom:5px;}
+  .step-content p{font-size:13px;color:#5a6478;line-height:1.65;}
+  .step-content .code-pill{display:inline-block;background:rgba(14,165,233,.1);border:1px solid rgba(14,165,233,.3);border-radius:6px;padding:3px 12px;font-size:13px;font-weight:700;color:#0a7fb8;letter-spacing:0.5px;margin:3px 0;}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .benefit-item{display:flex;align-items:center;gap:12px;background:#f6f8fd;border:1px solid var(--border);border-radius:12px;padding:14px 16px;transition:background .2s,transform .2s;}
+  .benefit-item:hover{background:#eef1ff;transform:translateY(-2px);}
+  .bdot{width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,var(--indigo),var(--sky));flex-shrink:0;}
+  .benefit-item span{font-size:13px;color:#333d52;}
+  .info-box{background:#f4f6fe;border:1px solid #dfe3fb;border-radius:14px;padding:16px 20px;font-size:14px;color:#37405a;line-height:1.7;margin-bottom:16px;}
+  .info-box strong{color:var(--indigo);}
+  .docs-row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:4px;}
+  .btn-doc{display:inline-flex;align-items:center;gap:8px;text-decoration:none;padding:12px 20px;border-radius:11px;font-size:13px;font-weight:700;color:#37405a;background:#f2f4fb;border:1px solid var(--border);transition:all .25s;}
+  .btn-doc:hover{background:#eef1ff;border-color:rgba(67,56,202,.3);color:var(--indigo);transform:translateY(-2px);}
+
+  .app-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px;}
+  .app-card{display:flex;align-items:center;gap:14px;background:#f6f8fd;border:1px solid var(--border);border-radius:16px;padding:18px 18px;transition:all .25s;text-decoration:none;cursor:pointer;}
+  .app-card:hover{background:#eef1ff;border-color:rgba(67,56,202,.3);transform:translateY(-3px);box-shadow:var(--shadow);}
+  .app-icon{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;}
+  .app-icon.green{background:linear-gradient(135deg,#1a9e3f,#0d7a2e);}
+  .app-icon.blue{background:linear-gradient(135deg,#1665c1,#0d4a9e);}
+  .app-icon.web{background:linear-gradient(135deg,var(--amber),var(--amber-2));}
+  .app-icon.purple{background:linear-gradient(135deg,#7b4fc9,#5530a0);}
+  .app-name{font-size:14px;font-weight:700;color:var(--ink);margin-bottom:2px;}
+  .app-desc{font-size:12px;color:var(--muted);line-height:1.5;}
+  .app-tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;background:rgba(67,56,202,.1);color:var(--indigo);border-radius:4px;padding:2px 7px;margin-top:5px;}
+
+  .steps-claim li::before{background:rgba(217,119,6,.1);border-color:rgba(217,119,6,.3);color:#a35a05;}
+  .steps-claim li strong{color:#a35a05;}
+  .steps-claim li .highlight{background:rgba(217,119,6,.12);border-color:rgba(217,119,6,.3);color:#a35a05;}
+
+  /* ===== HOME-ONLY ===== */
+  .stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px;}
+  .stat-item{text-align:center;padding:16px 8px;border-radius:14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);}
+  .stat-num{font-family:'Sora',sans-serif;font-size:26px;font-weight:800;color:#fff;}
+  .stat-label{font-size:10.5px;color:#cfd8f5;text-transform:uppercase;letter-spacing:1px;margin-top:4px;}
+
+  .quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .quick-card{position:relative;display:flex;flex-direction:column;gap:10px;background:#f6f8fd;border:1px solid var(--border);border-radius:18px;padding:22px 20px;cursor:pointer;transition:all .3s cubic-bezier(.2,.7,.2,1);text-align:left;overflow:hidden;}
+  .quick-card:hover{transform:translateY(-5px);border-color:rgba(67,56,202,.35);box-shadow:0 16px 34px -14px rgba(67,56,202,.28);background:#fff;}
+  .quick-icon{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:22px;}
+  .quick-title{font-size:15px;font-weight:700;color:var(--ink);}
+  .quick-desc{font-size:12px;color:var(--muted);line-height:1.55;}
+  .quick-arrow{position:absolute;right:18px;top:20px;color:var(--indigo);opacity:0;transform:translateX(-6px);transition:all .3s;}
+  .quick-card:hover .quick-arrow{opacity:1;transform:translateX(0);}
+
+  .service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+  .service-tile{text-align:center;padding:18px 10px;border-radius:14px;background:#f6f8fd;border:1px solid var(--border);transition:all .25s;}
+  .service-tile:hover{background:#eef1ff;border-color:rgba(67,56,202,.3);transform:translateY(-3px);}
+  .service-emoji{font-size:22px;margin-bottom:8px;display:block;}
+  .service-name{font-size:11.5px;font-weight:700;color:#333d52;line-height:1.4;}
+
+  .sector-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;}
+  .sector-chip{font-size:11.5px;font-weight:700;color:var(--indigo);background:rgba(67,56,202,.08);border:1px solid rgba(67,56,202,.25);border-radius:50px;padding:6px 14px;}
+
+  .founder-row{display:flex;gap:18px;align-items:flex-start;}
+  .founder-avatar{width:64px;height:64px;border-radius:16px;background:linear-gradient(135deg,var(--amber-2),var(--magenta-2));display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-size:24px;font-weight:800;color:#fff;flex-shrink:0;box-shadow:0 8px 22px rgba(217,119,6,.28);}
+  .founder-name{font-size:18px;font-weight:700;color:var(--ink);}
+  .founder-role{font-size:11px;color:var(--indigo);font-weight:700;letter-spacing:.5px;text-transform:uppercase;margin:2px 0 8px;}
+  .founder-bio{font-size:13px;color:#4a5570;line-height:1.7;}
+
+  .map-frame{width:100%;height:260px;border:0;border-radius:16px;margin-bottom:14px;}
+  .map-address{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:#37405a;line-height:1.6;}
+
+  /* ===== SUPPORT TAB ===== */
+  .issue-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .issue-card{display:flex;flex-direction:column;gap:8px;text-decoration:none;background:#f6f8fd;border:1px solid var(--border);border-radius:16px;padding:18px;transition:all .25s;}
+  .issue-card:hover{background:#eefaf7;border-color:rgba(13,148,136,.32);transform:translateY(-3px);box-shadow:var(--shadow);}
+  .issue-emoji{font-size:20px;}
+  .issue-title{font-size:13.5px;font-weight:700;color:var(--ink);}
+  .issue-desc{font-size:11.5px;color:var(--muted);line-height:1.5;}
+
+  /* ===== FOOTER ===== */
+  .footer{border-radius:20px;background:linear-gradient(135deg,var(--navy) 0%, var(--indigo) 60%, var(--teal) 140%);padding:30px 34px;text-align:center;margin-top:8px;box-shadow:var(--shadow);}
+  .footer-brand{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:16px;}
+  .footer-logomark{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,var(--amber-2),var(--magenta-2));display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-size:19px;font-weight:800;color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.22);}
+  .footer-company{font-size:26px;font-weight:800;color:#fff;line-height:1;}
+  .footer-company em{font-style:normal;background:linear-gradient(90deg,var(--amber-2),var(--magenta-2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+  .footer-dept{font-size:9px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:#cdd6f0;margin-top:3px;}
+  .footer-divider{width:80px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);margin:16px auto;}
+  .footer-name{font-size:20px;font-weight:700;color:#fff;margin-bottom:2px;}
+  .footer-role{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#cdd6f0;font-weight:700;margin-bottom:16px;}
+  .footer-contacts{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin-bottom:14px;}
+  .contact-pill{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);border-radius:50px;padding:5px 14px;font-size:12px;color:#fff;text-decoration:none;transition:all .2s;}
+  .contact-pill:hover{background:rgba(255,255,255,.22);}
+  .tagline{font-size:16px;font-style:italic;font-weight:600;color:#ffe3b0;opacity:0.95;}
+  .footer-copy{font-size:11px;color:rgba(255,255,255,.55);margin-top:12px;letter-spacing:0.3px;}
+
+  @media(max-width:640px){
+    .wrap{padding:22px 14px 40px;}
+    .hero{padding:32px 18px 28px;}
+    .card{padding:22px 18px;}
+    .grid2,.app-grid,.quick-grid,.issue-grid{grid-template-columns:1fr;}
+    .service-grid{grid-template-columns:repeat(2,1fr);}
+    .stats-row{grid-template-columns:repeat(3,1fr);}
+    .btn-row{flex-direction:column;align-items:center;}
+    .btn{width:100%;max-width:280px;justify-content:center;}
+    .footer{padding:24px 18px;}
+    .rhs-logotype-main{font-size:14px;}
+    .rhs-nav-inner{height:auto;padding:10px 0;}
+    .hub-tab{padding:8px 12px;font-size:11.5px;}
+    .founder-row{flex-direction:column;align-items:center;text-align:center;}
+    .brand-badge{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="rhs-nav">
+  <div class="rhs-nav-inner">
+    <a class="rhs-logo" href="#" onclick="switchTab('home');return false;">
+      <div class="rhs-logomark">RHS</div>
+      <div class="rhs-logotype">
+        <span class="rhs-logotype-main">Reliable HR Solutions</span>
+        <span class="rhs-logotype-sub">Employee Hub</span>
+      </div>
+    </a>
+    <div class="hub-tabs" id="hubTabs">
+      <div class="tab-indicator" id="tabIndicator"></div>
+      <button class="hub-tab active" data-tab="home" onclick="switchTab('home')">Home</button>
+      <button class="hub-tab" data-tab="insurance" onclick="switchTab('insurance')">Insurance</button>
+      <button class="hub-tab" data-tab="spine" onclick="switchTab('spine')">Spine HR</button>
+      <button class="hub-tab" data-tab="support" onclick="switchTab('support')">Support</button>
+    </div>
+    <div class="brand-badge">
+      <div class="monogram">GP</div>
+      <div class="btext"><b>GAURAV PATIL</b><span>Designed &amp; Built By</span></div>
+    </div>
+  </div>
+</nav>
+
+<div class="page">
+  <div class="wrap">
+
+    <!-- ============ HOME TAB ============ -->
+    <section class="tab-panel active" id="tab-home">
+
+      <div class="hero reveal">
+        <div class="badge"><span>✦</span> Pune, Maharashtra · Since Inception <span>✦</span></div>
+        <h1>Your Complete<br><em>Employee Hub</em></h1>
+        <p class="hero-sub">Insurance · Payslips · HR Support — all in one place</p>
+        <div class="divider"></div>
+        <p class="hero-msg">
+          <strong>Reliable HR Solutions</strong> offers staffing solutions tailored to every department's needs.
+          This hub brings your <strong>Health Insurance e-Card</strong>, <strong>Spine HR payslip app</strong>,
+          and direct <strong>HR support</strong> together in one place.
+        </p>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="switchTab('insurance')">🛡️ Insurance e-Card</button>
+          <button class="btn btn-outline" onclick="switchTab('spine')">📱 Payslip &amp; Spine HR</button>
+        </div>
+        <div class="stats-row">
+          <div class="stat-item"><div class="stat-num">6+</div><div class="stat-label">Years Experience</div></div>
+          <div class="stat-item"><div class="stat-num">8</div><div class="stat-label">Industry Sectors</div></div>
+          <div class="stat-item"><div class="stat-num">24×7</div><div class="stat-label">HR Support</div></div>
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-header"><div class="icon-box">🚀</div><h2 class="card-title">Quick Access</h2></div>
+        <div class="quick-grid">
+          <button class="quick-card" onclick="switchTab('insurance')">
+            <svg class="quick-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            <div class="quick-icon" style="background:linear-gradient(135deg,#c9a84c,#a8792a);">🛡️</div>
+            <div class="quick-title">Health Insurance</div>
+            <div class="quick-desc">Download your e-Card, find hospitals &amp; file cashless or reimbursement claims.</div>
+          </button>
+          <button class="quick-card" onclick="switchTab('spine')">
+            <svg class="quick-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            <div class="quick-icon" style="background:linear-gradient(135deg,#1665c1,#0d4a9e);">📱</div>
+            <div class="quick-title">Spine HR App</div>
+            <div class="quick-desc">Download payslips, view CTC &amp; tax details, manage your HR profile.</div>
+          </button>
+          <button class="quick-card" onclick="switchTab('support')">
+            <svg class="quick-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            <div class="quick-icon" style="background:linear-gradient(135deg,#1a9e3f,#0d7a2e);">💬</div>
+            <div class="quick-title">Get Support</div>
+            <div class="quick-desc">Facing a login, payslip or claim issue? Reach the HR team directly.</div>
+          </button>
+          <a class="quick-card" href="https://reliablehr.in/" target="_blank">
+            <svg class="quick-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            <div class="quick-icon" style="background:linear-gradient(135deg,#7b4fc9,#5530a0);">🌐</div>
+            <div class="quick-title">Company Website</div>
+            <div class="quick-desc">Visit reliablehr.in for job openings, clients &amp; company profile.</div>
+          </a>
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-header"><div class="icon-box">🏢</div><h2 class="card-title">About Reliable HR Solutions</h2></div>
+        <p style="font-size:14px;color:rgba(15,23,42,0.72);line-height:1.85;margin-bottom:16px;">
+          Reliable HR Solutions provides staffing and workforce management tailored to each department's needs,
+          matching organizations with the right professionals across every functional area. Over the years the
+          firm has built a strong reputation as a trusted HR partner for eminent corporates across India.
+        </p>
+        <div class="card-header" style="margin-bottom:12px;"><h2 class="card-title" style="font-size:16px;">Our Services</h2></div>
+        <div class="service-grid">
+          <div class="service-tile"><span class="service-emoji">👥</span><span class="service-name">Staffing at All Levels</span></div>
+          <div class="service-tile"><span class="service-emoji">🧾</span><span class="service-name">HR Outsourcing</span></div>
+          <div class="service-tile"><span class="service-emoji">📋</span><span class="service-name">HR Advisory Services</span></div>
+          <div class="service-tile"><span class="service-emoji">⚖️</span><span class="service-name">Statutory / Legal Compliance</span></div>
+          <div class="service-tile"><span class="service-emoji">🧑‍💼</span><span class="service-name">Manpower Consulting</span></div>
+          <div class="service-tile"><span class="service-emoji">📈</span><span class="service-name">Reliable Placement Services</span></div>
+        </div>
+        <div class="card-header" style="margin:20px 0 10px;"><h2 class="card-title" style="font-size:16px;">Sectors We Serve</h2></div>
+        <div class="sector-row">
+          <span class="sector-chip">FMCG</span><span class="sector-chip">Automobile</span><span class="sector-chip">Automotive</span>
+          <span class="sector-chip">Engineering</span><span class="sector-chip">Pharma</span><span class="sector-chip">SCM</span>
+          <span class="sector-chip">Manufacturing</span><span class="sector-chip">Food</span>
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-header"><div class="icon-box">👤</div><h2 class="card-title">Leadership</h2></div>
+        <div class="founder-row">
+          <div class="founder-avatar">YP</div>
+          <div>
+            <div class="founder-name">Yashwant Patel</div>
+            <div class="founder-role">Founder &amp; Director</div>
+            <p class="founder-bio">
+              Holds a postgraduate degree in Human Resources Management and an engineering degree, with 20 years
+              of experience spanning client management, business operations, sales &amp; distribution, recruitment
+              and training. Previously with Hero Motors before founding Reliable, he continues to lead client
+              engagement, finance, people development and business expansion for the company.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-header"><div class="icon-box">📍</div><h2 class="card-title">Visit Our Office</h2></div>
+        <iframe class="map-frame" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=18.6432937,73.7984332&z=16&output=embed"></iframe>
+        <div class="map-address">
+          <span>📌</span>
+          <span>Office No. 609, 610, 6th Floor, KP Square, Telco Road, Mohan Nagar, Chinchwad, Pune – 411019, Maharashtra, India</span>
+        </div>
+        <div class="btn-row" style="margin-top:18px;justify-content:flex-start;">
+          <a class="btn btn-primary" href="https://maps.app.goo.gl/HztFM62dLNxBXwnR6" target="_blank">🧭 Get Directions</a>
+          <a class="btn btn-outline" href="https://api.whatsapp.com/send?phone=917373524524&text=Hello%2C%20I%20have%20a%20query" target="_blank">💬 WhatsApp Us</a>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ============ INSURANCE TAB ============ -->
+    <section class="tab-panel" id="tab-insurance">
+
+      <div class="hero reveal">
+        <div class="powered-strip">
+          <div class="powered-avatar">RHS</div>
+          <span class="powered-text">Issued by <strong>Reliable HR Solutions</strong></span>
+        </div>
+        <div class="badge"><span>✦</span> Bajaj Allianz · Group Health Policy <span>✦</span></div>
+        <h1>Health<br><em>Insurance e-Card</em></h1>
+        <p class="hero-sub">Cashless Treatment · Bajaj Allianz Network Hospitals</p>
+        <div class="divider"></div>
+        <p class="hero-msg">
+          Your <strong>Health Insurance e-Card</strong> is now active and ready to use for
+          <strong>Cashless Treatment</strong> across all Bajaj Allianz empanelled hospitals.
+        </p>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-header"><div class="icon-box">📋</div><h2 class="card-title">How to Download Your e-Card</h2></div>
+        <ol class="steps">
+          <li>Open the <strong>Download e-Card</strong> link below</li>
+          <li>Enter your <strong>Employee RHS Code</strong></li>
+          <li>Enter Policy No: <span class="highlight">OG-26-2025-8403-00000044</span></li>
+          <li>ID Card No. is <strong>Not Required</strong></li>
+          <li>Complete the <strong>Captcha</strong></li>
+          <li>Click <strong>Search Details</strong></li>
+          <li>Click <strong>Generate For All</strong></li>
+        </ol>
+        <div class="btn-row" style="margin-top:22px;justify-content:flex-start;">
+          <a class="btn btn-primary" href="https://hcm.bajajgeneral.com/BagicHCM/Health_Ecard/hlth_idcrddwn.jsp" target="_blank">💳 Download e-Card</a>
+          <a class="btn btn-outline" href="https://www.bajajgeneralinsurance.com/branch-locator.html" target="_blank">🏥 Find a Hospital</a>
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-header"><div class="icon-box">🛡️</div><h2 class="card-title">e-Card Benefits</h2></div>
+        <div class="grid2">
+          <div class="benefit-item"><div class="bdot"></div><span>Cashless hospitalization</span></div>
+          <div class="benefit-item"><div class="bdot"></div><span>Zero paperwork at admission</span></div>
+          <div class="benefit-item"><div class="bdot"></div><span>Instant identity verification</span></div>
+          <div class="benefit-item"><div class="bdot"></div><span>Covers all enrolled family members</span></div>
+          <div class="benefit-item"><div class="bdot"></div><span>Valid across 6,500+ network hospitals</span></div>
+          <div class="benefit-item"><div class="bdot"></div><span>24x7 helpline support</span></div>
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-header"><div class="icon-box">📌</div><h2 class="card-title">Policy Details</h2></div>
+        <div class="info-box">
+          <strong>Insurer:</strong> Bajaj Allianz General Insurance Co. Ltd.<br>
+          <strong>Policy Type:</strong> Group Mediclaim Policy<br>
+          <strong>Policy Number:</strong> <span style="color:var(--gold2);font-weight:700;">OG-26-2025-8403-00000044</span><br>
+          <strong>Coverage:</strong> Employee + Dependents (Spouse &amp; Children)<br>
+          <strong>Claim Type:</strong> Cashless at Network Hospitals / Reimbursement elsewhere
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-header"><div class="icon-box">🖥️</div><h2 class="card-title">Online Claim Filing Procedure</h2></div>
+        <p style="font-size:13px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--gold3);margin-bottom:10px;">🏥 Cashless Claim (Planned / Emergency)</p>
+        <ol class="steps steps-claim" style="margin-bottom:24px;">
+          <li>Visit a <strong>Bajaj Allianz Network Hospital</strong> — show your e-Card at the insurance desk</li>
+          <li>Hospital sends a <strong>Pre-Authorization Request</strong> to Bajaj Allianz on your behalf</li>
+          <li>Bajaj Allianz reviews &amp; sends an <strong>approval / query</strong> within 2–4 hours (planned) or 1 hour (emergency)</li>
+          <li>Once approved, treatment proceeds — <strong>no upfront payment required</strong> for covered amounts</li>
+          <li>At discharge, sign the <strong>Final Claim Form</strong> provided by the hospital; any non-covered charges are paid by you</li>
+          <li>Track claim status via the <strong>Caringly Yours App</strong> or the web portal below</li>
+        </ol>
+        <p style="font-size:13px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--gold3);margin-bottom:10px;">📤 Reimbursement Claim (Non-Network Hospital)</p>
+        <ol class="steps steps-claim" style="margin-bottom:20px;">
+          <li>Pay the hospital bills yourself and collect <strong>all original bills, receipts &amp; reports</strong></li>
+          <li>Log in to <span class="highlight">www.bajajallianz.com</span> or open the <strong>Caringly Yours App</strong></li>
+          <li>Go to <strong>Claims → Health → Intimate a Claim</strong> and fill in patient &amp; policy details</li>
+          <li>Upload scanned copies of: <strong>Discharge Summary, Hospital Bills, Doctor Prescriptions, Lab Reports, NEFT Form</strong></li>
+          <li>Submit the claim — note the <strong>Claim Reference Number</strong> for tracking</li>
+          <li>Bajaj Allianz processes within <strong>7–15 working days</strong>; approved amount is credited to your bank account via NEFT</li>
+          <li>Track status anytime via <strong>App / Website / Helpline: 1800-209-5858</strong></li>
+        </ol>
+        <div class="info-box" style="margin-bottom:0;">
+          ⚠️ <strong>Important:</strong> Intimate your claim within <strong>24 hours for emergency</strong> and <strong>72 hours for planned</strong> hospitalization to avoid delays. Keep all original documents safe until the claim is fully settled.
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-header"><div class="icon-box">📱</div><h2 class="card-title">Bajaj Allianz Claim App &amp; Portal</h2></div>
+        <div class="app-grid">
+          <a class="app-card" href="https://play.google.com/store/apps/details?id=com.ba.cp.controller&hl=en_IN" target="_blank">
+            <div class="app-icon green">🤖</div>
+            <div><div class="app-name">Caringly Yours</div><div class="app-desc">Official Bajaj Allianz Health &amp; Claims App</div><div class="app-tag">Android · Play Store</div></div>
+          </a>
+          <a class="app-card" href="https://apps.apple.com/dz/app/bajaj-general/id982500448" target="_blank">
+            <div class="app-icon blue">🍎</div>
+            <div><div class="app-name">Caringly Yours</div><div class="app-desc">Official Bajaj Allianz Health &amp; Claims App</div><div class="app-tag">iOS · App Store</div></div>
+          </a>
+          <a class="app-card" href="https://www.bajajgeneralinsurance.com/health-insurance-plans/health-insurance-claim-process.html" target="_blank">
+            <div class="app-icon web">🌐</div>
+            <div><div class="app-name">Online Claim Portal</div><div class="app-desc">File &amp; track health claims on the web</div><div class="app-tag">Web · bajajallianz.com</div></div>
+          </a>
+          <a class="app-card" href="https://www.bajajgeneralinsurance.com/about-us/customer-service.html" target="_blank">
+            <div class="app-icon purple">👤</div>
+            <div><div class="app-name">Customer Self-Service</div><div class="app-desc">Policy details, e-Card &amp; claim status</div><div class="app-tag">Web · Self Service Portal</div></div>
+          </a>
+        </div>
+        <div class="info-box" style="margin-bottom:0;">
+          📲 <strong>App Features:</strong> Intimate a claim · Upload documents · Track claim status · Download e-Card · Find network hospitals · 24×7 chat support — all from your phone.
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-header"><div class="icon-box">📄</div><h2 class="card-title">Policy &amp; Claim Documents</h2></div>
+        <div class="docs-row">
+          <a class="btn-doc" href="https://drive.google.com/file/d/1V69TR1EyaWBo_jc_SM747DN_X7CXtrcX/view" target="_blank">📥 NEFT Form</a>
+          <a class="btn-doc" href="https://drive.google.com/file/d/1iM64xMWss_zW2d_5VBwZahcITHW5TIvs/view" target="_blank">📥 Reimbursement Form</a>
+          <a class="btn-doc" href="https://drive.google.com/file/d/1dyy4z1wUdmSEIpo3gQP1Btm3-6k3dirj/view" target="_blank">📥 Policy Details PPT</a>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ============ SPINE HR TAB ============ -->
+    <section class="tab-panel" id="tab-spine">
+
+      <div class="hero reveal">
+        <div class="badge"><span>✦</span> Employee Self Service <span>✦</span></div>
+        <h1>Spine HR<br><em>App Guide</em></h1>
+        <p class="hero-sub">Your Payslip &amp; HR Portal in Your Pocket</p>
+        <div class="divider"></div>
+        <p class="hero-msg">
+          Use the <strong>Spine HR App</strong> to download your monthly <strong>Payslips</strong>, view CTC details, check Tax Projections and manage your HR profile — anytime, anywhere.
+        </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=spine.hr.hrmobile&hl=en_IN" target="_blank">▶ Download on Play Store</a>
+          <a class="btn btn-outline" href="https://apps.apple.com/in/app/spine-hr/id1558135438" target="_blank">🍎 Download on App Store</a>
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-header"><div class="icon-box">📱</div><h2 class="card-title">How to Set Up &amp; Login</h2></div>
+        <div class="spine-steps">
+          <div class="spine-step">
+            <div class="step-num">1</div>
+            <div class="step-content"><h4>Download the Spine HR App</h4>
+              <p>Open <strong>Play Store</strong> (Android) or <strong>App Store</strong> (iPhone), search <strong>"SpineHR"</strong> and install it. The app icon is a colourful triangle logo.</p></div>
+          </div>
+          <div class="spine-step">
+            <div class="step-num">2</div>
+            <div class="step-content"><h4>Enter Corporate ID</h4>
+              <p>On the first screen, enter the Corporate ID as: <span class="code-pill">RELIAB9</span> — then tap <strong>"Go For HR"</strong> to proceed to the login page.</p></div>
+          </div>
+          <div class="spine-step">
+            <div class="step-num">3</div>
+            <div class="step-content"><h4>Enter Your User Name</h4>
+              <p>In the <strong>User Name</strong> field, enter your <strong>Employee RHS Code</strong> that you received from HR. Example: <span class="code-pill">RHS1234</span></p></div>
+          </div>
+          <div class="spine-step">
+            <div class="step-num">4</div>
+            <div class="step-content"><h4>Enter Your Password</h4>
+              <p>Your default password is your <strong>Date of Birth</strong> in <span class="code-pill">DD/MM/YYYY</span> format.<br>
+              Example — if your DOB is 23 March 1998, enter: <span class="code-pill">23/03/1998</span></p></div>
+          </div>
+          <div class="spine-step">
+            <div class="step-num">5</div>
+            <div class="step-content"><h4>Login &amp; Navigate to Self Service</h4>
+              <p>Tap <strong>LOGIN</strong>. After login, on the Home screen tap <strong>"Self Service"</strong> tile to access all employee documents.</p></div>
+          </div>
+          <div class="spine-step">
+            <div class="step-num">6</div>
+            <div class="step-content"><h4>Download Your Payslip</h4>
+              <p>Inside Self Service, tap <strong>"Download Payslip"</strong>. A list of months will appear — tap the month you need and your payslip will open instantly as a PDF.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-header"><div class="icon-box">⚡</div><h2 class="card-title">What You Can Do in Spine HR</h2></div>
+        <div class="grid2">
+          <div class="benefit-item"><div class="bdot"></div><span>Download Monthly Payslips</span></div>
+          <div class="benefit-item"><div class="bdot"></div><span>View &amp; Download CTC Breakup</span></div>
+          <div class="benefit-item"><div class="bdot"></div><span>Download Tax Projection (Form 16)</span></div>
+          <div class="benefit-item"><div class="bdot"></div><span>View Personal &amp; Bank Details</span></div>
+          <div class="benefit-item"><div class="bdot"></div><span>View Nominee &amp; Family Info</span></div>
+          <div class="benefit-item"><div class="bdot"></div><span>Edit Tax Eligibility Details</span></div>
+          <div class="benefit-item"><div class="bdot"></div><span>Check Statutory Information</span></div>
+          <div class="benefit-item"><div class="bdot"></div><span>View Qualification Records</span></div>
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-header"><div class="icon-box">💡</div><h2 class="card-title">Quick Reference</h2></div>
+        <div class="info-box">
+          <strong>Company Code:</strong> <span style="color:var(--gold2);font-weight:700;letter-spacing:1px">RELIAB9</span><br>
+          <strong>User Name:</strong> Your Employee RHS Code (e.g. RHS1234)<br>
+          <strong>Default Password:</strong> Your Date of Birth in DD/MM/YYYY format<br>
+          <strong>Web Access:</strong> <a href="https://rhs.spinehrm.in" target="_blank" style="color:var(--gold3)">rhs.spinehrm.in</a>
+        </div>
+        <div class="info-box" style="background:rgba(255,80,80,0.08);border-color:rgba(255,100,100,0.35);margin-top:4px;">
+          <strong style="color:#b91c1c;">🔔 Important Note:</strong><br>
+          <span style="color:rgba(15,23,42,0.85);">Your Spine HR App will open <strong style="color:#dc2626;">only after your payment is done</strong>. Please ensure your payment is completed before attempting to log in.</span>
+        </div>
+        <p style="font-size:13px;color:var(--muted);line-height:1.6;">
+          ⚠️ If you face a login issue or forgot password, contact <strong style="color:rgba(15,23,42,0.8)">Gaurav Patil – 8999299300</strong> from the HR team for assistance.
+        </p>
+      </div>
+
+    </section>
+
+    <!-- ============ SUPPORT TAB ============ -->
+    <section class="tab-panel" id="tab-support">
+
+      <div class="hero reveal">
+        <div class="badge"><span>✦</span> We're Here to Help <span>✦</span></div>
+        <h1>HR<br><em>Support Desk</em></h1>
+        <p class="hero-sub">Pick the issue that matches yours — we'll route you the fastest way</p>
+        <div class="divider"></div>
+        <p class="hero-msg">
+          Whether it's a <strong>payslip</strong>, <strong>insurance claim</strong>, <strong>login problem</strong>
+          or a general HR question — reach the right person in one tap.
+        </p>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-header"><div class="icon-box">🧭</div><h2 class="card-title">Common Issues</h2></div>
+        <div class="issue-grid">
+          <a class="issue-card" href="https://api.whatsapp.com/send?phone=918999299300&text=Hi%2C%20I%27m%20unable%20to%20login%20to%20Spine%20HR." target="_blank">
+            <span class="issue-emoji">🔑</span><span class="issue-title">Spine HR Login Issue</span>
+            <span class="issue-desc">Forgot password or app won't open</span>
+          </a>
+          <a class="issue-card" href="https://api.whatsapp.com/send?phone=918999299300&text=Hi%2C%20I%20have%20a%20question%20about%20my%20payslip." target="_blank">
+            <span class="issue-emoji">💰</span><span class="issue-title">Payslip / Salary Query</span>
+            <span class="issue-desc">Missing payslip, salary discrepancy</span>
+          </a>
+          <a class="issue-card" href="https://api.whatsapp.com/send?phone=918999299300&text=Hi%2C%20I%20need%20help%20with%20my%20health%20insurance%20e-Card." target="_blank">
+            <span class="issue-emoji">🛡️</span><span class="issue-title">Insurance e-Card Issue</span>
+            <span class="issue-desc">Can't download card or claim query</span>
+          </a>
+          <a class="issue-card" href="https://api.whatsapp.com/send?phone=918999299300&text=Hi%2C%20I%20need%20help%20filing%20an%20insurance%20claim." target="_blank">
+            <span class="issue-emoji">📤</span><span class="issue-title">Claim Filing Help</span>
+            <span class="issue-desc">Cashless or reimbursement claim support</span>
+          </a>
+          <a class="issue-card" href="https://api.whatsapp.com/send?phone=918999299300&text=Hi%2C%20I%20have%20a%20general%20HR%20query." target="_blank">
+            <span class="issue-emoji">📄</span><span class="issue-title">General HR Query</span>
+            <span class="issue-desc">Documents, policy or other questions</span>
+          </a>
+          <a class="issue-card" href="https://api.whatsapp.com/send?phone=917373524524&text=Hello%2C%20I%20have%20a%20query%20for%20Reliable%20HR%20Solutions." target="_blank">
+            <span class="issue-emoji">🏢</span><span class="issue-title">Company / Placement Query</span>
+            <span class="issue-desc">Job openings, clients &amp; general enquiries</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <div class="card-header"><div class="icon-box">☎️</div><h2 class="card-title">Direct Contacts</h2></div>
+        <div class="info-box">
+          <strong>HR Support (Payslip / Insurance / Login):</strong> Gaurav Patil — 8999299300<br>
+          <strong>Company / Placement Enquiries:</strong> WhatsApp — 7373524524<br>
+          <strong>Insurance Helpline (Bajaj Allianz):</strong> 1800-209-5858<br>
+          <strong>Email:</strong> rhsgaurav@gmail.com
+        </div>
+        <div class="btn-row" style="justify-content:flex-start;">
+          <a class="btn btn-primary" href="tel:8999299300">📞 Call HR Support</a>
+          <a class="btn btn-outline" href="mailto:rhsgaurav@gmail.com">✉️ Send an Email</a>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ============ FOOTER (shared) ============ -->
+    <div class="footer reveal">
+      <div class="footer-brand">
+        <div class="footer-logomark">RHS</div>
+        <div>
+          <div class="footer-company"><em>Reliable</em> HR Solutions</div>
+          <div class="footer-dept">Human Resources Department</div>
+        </div>
+      </div>
+      <div class="footer-divider"></div>
+      <p class="footer-name">Gaurav Patil</p>
+      <p class="footer-role">HR Manager – Reliable HR Solutions</p>
+      <div class="footer-contacts">
+        <a class="contact-pill" href="tel:8999299300">📞 8999299300</a>
+        <a class="contact-pill" href="mailto:rhsgaurav@gmail.com">✉️ rhsgaurav@gmail.com</a>
+        <a class="contact-pill" href="https://reliablehr.in/" target="_blank">🌐 reliablehr.in</a>
+      </div>
+      <p class="tagline">"Your career, our commitment."</p>
+      <p class="footer-copy">© 2025 Reliable HR Solutions · All employee services managed with care</p>
+      <p class="footer-copy">designed &amp; engineered by <b style="color:#fff;">Gaurav Patil</b></p>
+    </div>
+
+  </div>
+</div>
+
+<script>
+/* ---------- tab switching ---------- */
+function switchTab(name){
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  document.querySelectorAll('.hub-tab').forEach(t=>t.classList.remove('active'));
+  const btn = document.querySelector('.hub-tab[data-tab="'+name+'"]');
+  btn.classList.add('active');
+  moveIndicator(btn);
+  window.scrollTo({top:0, behavior:'smooth'});
+  refreshReveal();
+}
+function moveIndicator(btn){
+  const indicator = document.getElementById('tabIndicator');
+  const tabs = document.getElementById('hubTabs');
+  const tabsRect = tabs.getBoundingClientRect();
+  const btnRect = btn.getBoundingClientRect();
+  indicator.style.width = btnRect.width + 'px';
+  indicator.style.transform = 'translateX(' + (btnRect.left - tabsRect.left - 4) + 'px)';
+}
+window.addEventListener('load', ()=>{
+  moveIndicator(document.querySelector('.hub-tab.active'));
+  refreshReveal();
+});
+window.addEventListener('resize', ()=>{
+  moveIndicator(document.querySelector('.hub-tab.active'));
+});
+
+/* ---------- scroll reveal ---------- */
+const revealObserver = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in-view'); } });
+}, {threshold:0.12});
+function refreshReveal(){
+  document.querySelectorAll('.tab-panel.active .reveal, .footer.reveal').forEach(el=>{
+    revealObserver.observe(el);
+  });
+}
+</script>
+</body>
+</html>
